@@ -1,0 +1,28 @@
+[general]
+ignore=body-is-missing
+contrib=contrib-title-conventional-commits,CT1
+regex-style-search=true
+
+[title-must-not-contain-word]
+# Sometimes junior developers either do not know or forget that a commit should
+# focus on a single scope, and they end up bulk-committing unrelated changes
+# after receiving suggestions for the submitted code. If you happen to be in
+# this situation, try to split unrelated changes into a separate commit and
+# write a meaningful message that will help your teammates review the code.
+# A new modern threat: with a poor user-submitted prompt, an AI may write
+# meaningless "apply reviewer feedback" (a.k.a. "I did something") messages
+# instead of writing what was changed and why.
+words=resolve thread,resolve threads,resolve remark,resolve remarks,wip,implement review comments,reviewer changes,reviewer feedback,address code review feedback,address reviewer,apply reviewer
+
+[body-max-line-length]
+# This limit enables adding a full URL to comments.
+# GitLab and GitHub support references, reducing the need to copy full URLs into messages or Git commits.
+# While full URLs can link to specific messages or other repositories (include `gitlint-ignore: all` in your
+# commit body if you really need to add some URLs), using `#123` for issues or `!123` for merge requests is
+# often sufficient. All references and commit SHAs are automatically referenced and highlighted in the user
+# interface. For further details, refer to https://docs.gitlab.com/user/markdown/#gitlab-specific-references
+# and https://docs.gitlab.com/user/project/issues/managing_issues/#close-an-issue.
+line-length=100
+
+[body-min-length]
+min-length=2

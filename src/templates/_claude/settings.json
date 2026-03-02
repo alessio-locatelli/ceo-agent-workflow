@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "mcp__obsidian__patch_note",
+      "mcp__obsidian__delete_note",
+      "mcp__obsidian__write_note",
+      "mcp__obsidian__list_directory",
+      "mcp__obsidian__read_note",
+      "mcp__obsidian__search_notes",
+      "mcp__obsidian__read_multiple_notes"
+    ]
+  }
+}
