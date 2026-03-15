@@ -24,12 +24,12 @@ NC='\033[0m' # No Color
 
 error() {
     echo -e "${RED}[ERROR]${NC} $1"
-    ((ERRORS++))
+    ERRORS=$((ERRORS + 1))
 }
 
 warning() {
     echo -e "${YELLOW}[WARNING]${NC} $1"
-    ((WARNINGS++))
+    WARNINGS=$((WARNINGS + 1))
 }
 
 success() {
@@ -50,7 +50,8 @@ header "Checking Directory Structure"
 
 REQUIRED_DIRS=(
     ".claude/agents"
-    ".claude/skills/company"
+    ".claude/skills/run-ceo"
+    ".claude/skills/verify-project"
     "vault/CEO"
     "vault/departments/engineering"
     "vault/departments/product"
@@ -78,7 +79,7 @@ header "Checking Required Files"
 REQUIRED_FILES=(
     "vault/COMPANY_STATE.md"
     ".claude/CLAUDE.md"
-    ".claude/skills/company/run-ceo.md"
+    ".claude/skills/run-ceo/SKILL.md"
     ".company_name.txt"
     ".claude/agents/engineering.md"
     ".claude/agents/product.md"
@@ -203,15 +204,15 @@ done
 # ==============================================================================
 header "Validating Skills"
 
-if [ -f ".claude/skills/company/run-ceo.md" ]; then
-    if ! grep -q "^allowed-tools:" ".claude/skills/company/run-ceo.md"; then
-        error "Missing 'allowed-tools:' in run-ceo.md"
+if [ -f ".claude/skills/run-ceo/SKILL.md" ]; then
+    if ! grep -q "^allowed-tools:" ".claude/skills/run-ceo/SKILL.md"; then
+        error "Missing 'allowed-tools:' in run-ceo/SKILL.md"
     fi
-    if ! grep -q "^description:" ".claude/skills/company/run-ceo.md"; then
-        error "Missing 'description:' in run-ceo.md"
+    if ! grep -q "^description:" ".claude/skills/run-ceo/SKILL.md"; then
+        error "Missing 'description:' in run-ceo/SKILL.md"
     fi
 else
-    error "Missing slash command: .claude/skills/company/run-ceo.md"
+    error "Missing slash command: .claude/skills/run-ceo/SKILL.md"
 fi
 
 # ==============================================================================
@@ -329,7 +330,7 @@ check_git_config() {
 }
 
 # Check if commit signing is enabled
-gpg_sign=$(git config --get commit.gpgsign)
+gpg_sign=$(git config --get commit.gpgsign || true)
 
 if [[ "$gpg_sign" == "true" ]]; then
   check_git_config "user.signingkey" "Git commit signing is enabled but 'user.signingkey' is not set. Run: git config --global user.signingkey <key>"
